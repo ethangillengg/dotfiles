@@ -4,7 +4,7 @@
   ...
 } @ inputs: let
   # Base info
-  email = "ethan.gill@ucalgary.ca";
+  email = "gill.ethan123@gmail.com";
   serverDomain = "mignet.duckdns.org";
   mediaUser = {
     user = "media";
@@ -28,53 +28,28 @@
         subdomain = "media";
       };
     }
-    {
-      path = ./navidrome;
-      port = 4533;
-      proxy = {
-        enable = true;
-        subdomain = "music";
-      };
-    }
-    {
-      path = ./mealie;
-      port = 9997;
-      proxy = {
-        enable = true;
-        subdomain = "food";
-      };
-    }
     # {
-    #   path = ./kavita;
-    #   port = 7002;
+    #   path = ./navidrome;
+    #   port = 4533;
     #   proxy = {
     #     enable = true;
-    #     subdomain = "books";
+    #     subdomain = "music";
     #   };
     # }
-    {
-      path = ./qbittorrent;
-      port = 6969;
-      proxy = {
-        enable = true;
-        subdomain = "arr";
-      };
-    }
+    # {
+    #   path = ./qbittorrent;
+    #   port = 6969;
+    #   proxy = {
+    #     enable = true;
+    #     subdomain = "arr";
+    #   };
+    # }
     {
       path = ./nzbget;
       port = 6970;
       proxy = {
         enable = true;
         subdomain = "nzb";
-      };
-    }
-
-    {
-      path = ./glance;
-      port = 6971;
-      proxy = {
-        enable = true;
-        subdomain = "glance";
       };
     }
 
@@ -86,14 +61,6 @@
         subdomain = "nix";
       };
     }
-    # {
-    #   path = ./open-webui;
-    #   port = 9999;
-    #   proxy = {
-    #     enable = true;
-    #     subdomain = "ai";
-    #   };
-    # }
 
     # Servarr stack
     {path = ./servarr/sonarr.nix;}
