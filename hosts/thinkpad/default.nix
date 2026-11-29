@@ -4,11 +4,13 @@
     # ./network-fs.nix
 
     ../common
+    ../common/optional/gnome.nix
+    ../common/optional/steam.nix
     ../common/optional/desktop
     ../common/optional/laptop.nix
     ../common/optional/distributed-builds.nix
     ../common/optional/x11-no-suspend.nix
-    ../common/optional/greetd.nix
+    # ../common/optional/greetd.nix
     ../common/optional/quietboot.nix
     ../common/optional/wireless.nix
     ../common/optional/touchpad-fix.nix
