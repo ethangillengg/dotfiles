@@ -135,11 +135,14 @@ in {
     KERNEL=="hidraw*", SUBSYSTEM=="hidraw", ATTRS{idVendor}=="3434", ATTRS{idProduct}=="08a0", MODE="0660", GROUP="users", TAG+="uaccess", TAG+="udev-acl"
   '';
 
+  boot.initrd.systemd = {
+    tpm2.enable = true;
+  };
   boot.initrd.luks.devices.enc = {
     device = "/dev/disk/by-uuid/bff14bf9-4454-431a-a1d2-e1a121364799";
     allowDiscards = true;
     bypassWorkqueues = true;
-    preLVM = true;
+    crypttabExtraOpts = ["tpm2-device=auto"];
   };
 
   fileSystems = {
