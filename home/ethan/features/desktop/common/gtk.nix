@@ -25,6 +25,12 @@ in rec {
       name = "Papirus";
       package = pkgs.papirus-icon-theme;
     };
+    # Moved from wayland-wm/hyprland/hyprcursor.nix so GNOME keeps it with Hyprland disabled
+    cursorTheme = {
+      package = pkgs.rose-pine-cursor;
+      name = "BreezeX-RosePine-Linux";
+      size = 48;
+    };
     # Keep the pre-26.05 default (gtk4 theme follows gtk.theme) explicitly.
     gtk4.theme = config.gtk.theme;
   };

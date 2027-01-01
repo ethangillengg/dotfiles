@@ -6,9 +6,10 @@ in {
     env = HYPRCURSOR_SIZE,${toString cursorSize}
   '';
 
-  gtk.cursorTheme = {
-    package = pkgs.rose-pine-cursor;
-    name = "BreezeX-RosePine-Linux";
-    size = cursorSize;
-  };
+  # Cursor theme now lives in features/desktop/common/gtk.nix
+  # gtk.cursorTheme = {
+  #   package = pkgs.rose-pine-cursor;
+  #   name = "BreezeX-RosePine-Linux";
+  #   size = cursorSize;
+  # };
 }

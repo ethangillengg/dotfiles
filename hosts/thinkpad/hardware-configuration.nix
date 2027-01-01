@@ -16,7 +16,7 @@
     extraModulePackages = [];
     # Avoid touchpad click to tap (clickpad) bug. For more detail see:
     # https://wiki.archlinux.org/title/Touchpad_Synaptics#Touchpad_does_not_work_after_resuming_from_hibernate/suspend
-    kernelParams = ["psmouse.synaptics_intertouch=1" "intel_pstate=disable"];
+    kernelParams = ["psmouse.synaptics_intertouch=1"];
   };
 
   # accessport clone
@@ -92,21 +92,67 @@
   # networking.useDHCP = lib.mkDefault true;
   # DHCP is handled by NetworkManager (see hosts/common/optional/wireless.nix)
 
-  services.throttled.enable = true;
+  # T480 firmware resets PL1/PL2 and the trip temp; throttled rewrites them.
+  # i5-8350U is a 15W part with one fan, so the upstream 44W defaults just ride
+  # the trip temp. Undervolt is locked by the Plundervolt BIOS fix (>=1.26).
+  # Don't enable thermald alongside this (both fight over RAPL).
+  services.throttled = {
+    enable = true;
+    extraConfig = ''
+      [GENERAL]
+      Enabled: True
+      Sysfs_Power_Path: /sys/class/power_supply/AC*/online
+      Autoreload: True
+
+      [BATTERY]
+      Update_Rate_s: 30
+      PL1_Tdp_W: 20
+      PL1_Duration_s: 28
+      PL2_Tdp_W: 35
+      PL2_Duration_S: 0.002
+      Trip_Temp_C: 85
+      cTDP: 0
+      Disable_BDPROCHOT: False
+
+      [AC]
+      Update_Rate_s: 5
+      PL1_Tdp_W: 35
+      PL1_Duration_s: 28
+      PL2_Tdp_W: 44
+      PL2_Duration_S: 0.002
+      Trip_Temp_C: 90
+      cTDP: 0
+      Disable_BDPROCHOT: False
+
+      [UNDERVOLT.BATTERY]
+      CORE: 0
+      GPU: 0
+      CACHE: 0
+      UNCORE: 0
+      ANALOGIO: 0
+
+      [UNDERVOLT.AC]
+      CORE: 0
+      GPU: 0
+      CACHE: 0
+      UNCORE: 0
+      ANALOGIO: 0
+    '';
+  };
   nixpkgs.hostPlatform = lib.mkDefault "x86_64-linux";
-  # powerManagement.cpuFreqGovernor = lib.mkDefault "powersave";
-  powerManagement.cpuFreqGovernor = "performance";
 
   boot.extraModprobeConfig = lib.mkMerge [
     # idle audio card after one second
     "options snd_hda_intel power_save=1"
-    # enable wifi power saving (keep uapsd off to maintain low latencies)
-    "options iwlwifi power_save=1 uapsd_disable=1"
+    # keep uapsd off to maintain low latencies; power saving is toggled by TLP (WIFI_PWR_*)
+    "options iwlwifi uapsd_disable=1"
   ];
 
   services.power-profiles-daemon.enable = lib.mkForce false;
   services.tlp = {
     enable = true;
+    # power-profiles-daemon compatible DBus API: restores GNOME's power mode slider
+    pd.enable = true;
     settings = {
       # START_CHARGE_THRESH_BAT0 = 75;
       # STOP_CHARGE_THRESH_BAT0 = 80;
@@ -114,13 +160,25 @@
       # START_CHARGE_THRESH_BAT1 = 75;
       # STOP_CHARGE_THRESH_BAT1 = 80;
 
-      CPU_SCALING_GOVERNOR_ON_AC = "schedutil";
-      CPU_SCALING_GOVERNOR_ON_BAT = "schedutil";
+      # intel_pstate (HWP) active; "powersave" still turbos, EPP sets the bias
+      CPU_DRIVER_OPMODE_ON_AC = "active";
+      CPU_DRIVER_OPMODE_ON_BAT = "active";
+      CPU_SCALING_GOVERNOR_ON_AC = "powersave";
+      CPU_SCALING_GOVERNOR_ON_BAT = "powersave";
+      CPU_ENERGY_PERF_POLICY_ON_AC = "balance_performance";
+      CPU_ENERGY_PERF_POLICY_ON_BAT = "balance_power";
+      CPU_ENERGY_PERF_POLICY_ON_SAV = "power";
+      CPU_HWP_DYN_BOOST_ON_AC = 1;
+      CPU_HWP_DYN_BOOST_ON_BAT = 0;
+      CPU_BOOST_ON_AC = 1;
+      CPU_BOOST_ON_BAT = 1;
 
-      CPU_SCALING_MIN_FREQ_ON_AC = 800000;
-      CPU_SCALING_MAX_FREQ_ON_AC = 3300000;
-      CPU_SCALING_MIN_FREQ_ON_BAT = 800000;
-      CPU_SCALING_MAX_FREQ_ON_BAT = 2300000;
+      WIFI_PWR_ON_AC = "off";
+      WIFI_PWR_ON_BAT = "on";
+
+      # Never autosuspend the OpenPort 2.0 (FTDI serial) mid-flash;
+      # TLP 1.10 doesn't auto-exclude serial adapters
+      USB_DENYLIST = "0403:cc4d";
 
       # Enable audio power saving for Intel HDA, AC97 devices (timeout in secs).
       # A value of 0 disables, >=1 enables power saving (recommended: 1).

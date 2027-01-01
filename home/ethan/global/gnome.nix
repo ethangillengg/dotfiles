@@ -21,6 +21,10 @@
         # ...
       ];
     };
+    # Just Perfection animation speed: 0 off, 1 default, 2 almost none, 3 fastest (0.2x), 4 faster (0.6x)
+    "org/gnome/shell/extensions/just-perfection" = {
+      animation = 2;
+    };
     "org/gnome/desktop/interface" = {
       color-scheme = "prefer-dark";
       enable-hot-corners = false;
@@ -30,6 +34,7 @@
     };
     "org/gnome/mutter" = {
       dynamic-workspaces = false;
+      overlay-key = ""; # don't open the overview when Super is tapped
     };
     "org/gnome/desktop/wm/preferences" = {
       num-workspaces = 6;
@@ -57,6 +62,10 @@
       switch-applications-backward = [];
       switch-windows = ["<Alt>Tab"];
       switch-windows-backward = ["<Shift><Alt>Tab"];
+      # Free Super+Space / Alt+Space for Vicinae (input switching is handled by fcitx5)
+      switch-input-source = ["XF86Keyboard"];
+      switch-input-source-backward = [];
+      activate-window-menu = [];
     };
     # Show windows from all workspaces in the switchers
     "org/gnome/shell/window-switcher" = {
@@ -83,6 +92,7 @@
         "/org/gnome/settings-daemon/plugins/media-keys/custom-keybindings/custom0/"
         "/org/gnome/settings-daemon/plugins/media-keys/custom-keybindings/custom1/"
         "/org/gnome/settings-daemon/plugins/media-keys/custom-keybindings/custom2/"
+        "/org/gnome/settings-daemon/plugins/media-keys/custom-keybindings/custom3/"
       ];
     };
     "org/gnome/settings-daemon/plugins/media-keys/custom-keybindings/custom0" = {
@@ -94,6 +104,11 @@
       binding = "<Super>space";
       command = "vicinae open";
       name = "Vicinae";
+    };
+    "org/gnome/settings-daemon/plugins/media-keys/custom-keybindings/custom3" = {
+      binding = "<Alt>space";
+      command = "vicinae open";
+      name = "Vicinae (Alt)";
     };
 
     "org/gnome/settings-daemon/plugins/media-keys/custom-keybindings/custom2" = {
