@@ -36,21 +36,21 @@
     };
     "org/gnome/desktop/wm/keybindings" = {
       close = ["<Super>w"];
-      switch-to-workspace-left = ["<Super>bracketleft"];
-      switch-to-workspace-right = ["<Super>bracketright"];
+      switch-to-workspace-left = ["<Super>bracketleft" "<Alt>bracketleft"];
+      switch-to-workspace-right = ["<Super>bracketright" "<Alt>bracketright"];
       move-to-workspace-left = ["<Shift><Super>bracketleft"];
       move-to-workspace-right = ["<Shift><Super>bracketright"];
-      switch-to-workspace-1 = ["<Super>1"];
+      switch-to-workspace-1 = ["<Super>1" "<Alt>1"];
       move-to-workspace-1 = ["<Shift><Super>1"];
-      switch-to-workspace-2 = ["<Super>2"];
+      switch-to-workspace-2 = ["<Super>2" "<Alt>2"];
       move-to-workspace-2 = ["<Shift><Super>2"];
-      switch-to-workspace-3 = ["<Super>3"];
+      switch-to-workspace-3 = ["<Super>3" "<Alt>3"];
       move-to-workspace-3 = ["<Shift><Super>3"];
-      switch-to-workspace-4 = ["<Super>4"];
+      switch-to-workspace-4 = ["<Super>4" "<Alt>4"];
       move-to-workspace-4 = ["<Shift><Super>4"];
-      switch-to-workspace-5 = ["<Super>5"];
+      switch-to-workspace-5 = ["<Super>5" "<Alt>5"];
       move-to-workspace-5 = ["<Shift><Super>5"];
-      switch-to-workspace-6 = ["<Super>6"];
+      switch-to-workspace-6 = ["<Super>6" "<Alt>6"];
       move-to-workspace-6 = ["<Shift><Super>6"];
       # Alt+Tab cycles individual windows instead of grouped apps
       switch-applications = [];

@@ -48,5 +48,7 @@ in {
     # Docker
     d = "docker";
     dc = "docker compose";
+
+    cop = "claude";
   };
 }
