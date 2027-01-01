@@ -1,5 +1,8 @@
 {pkgs, ...}: {
   dconf.settings = {
+    "org/gnome/desktop/input-sources" = {
+      xkb-options = ["caps:escape"];
+    };
     "org/gnome/shell" = {
       enabled-extensions = with pkgs; [
         # Put UUIDs of extensions that you want to enable here.

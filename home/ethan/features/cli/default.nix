@@ -50,5 +50,6 @@
     miller
 
     nix-inspect # See which pkgs are in your PATH
+    usbutils
   ];
 }

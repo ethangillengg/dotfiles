@@ -19,6 +19,11 @@
     kernelParams = ["psmouse.synaptics_intertouch=1" "intel_pstate=disable"];
   };
 
+  # accessport clone
+  services.udev.extraRules = ''
+    SUBSYSTEM=="usb", ATTR{idVendor}=="0403", MODE="0666"
+  '';
+
   nixpkgs.config.packageOverrides = pkgs: {
     vaapiIntel = pkgs.vaapiIntel.override {enableHybridCodec = true;};
   };

@@ -16,12 +16,31 @@
     ../common/optional/touchpad-fix.nix
   ];
   networking.hostName = "thinkpad";
+  # nzxt cache: LAN when reachable, otherwise Tailscale
+  networking.hosts."127.0.0.3" = ["nix.mignet.duckdns.org"];
+  services.nginx = {
+    enable = true;
+    streamConfig = ''
+      upstream nzxt_cache {
+        server 192.168.68.255:443 max_fails=1 fail_timeout=30s;
+        server 100.113.35.34:443 backup;
+      }
+      server {
+        listen 127.0.0.3:443;
+        proxy_connect_timeout 1s;
+        proxy_pass nzxt_cache;
+      }
+    '';
+  };
   services.blueman.enable = true;
   boot.kernelPackages = pkgs.linuxPackages_latest;
 
   # Bootloader.
   boot.loader.systemd-boot.enable = true;
+  boot.loader.systemd-boot.configurationLimit = 5;
   boot.loader.efi.canTouchEfiVariables = true;
+
+  users.users.ethan.extraGroups = ["dialout"];
 
   # Enable CUPS to print documents.
   services.printing.enable = true;

@@ -23,5 +23,6 @@
     inputs.rose-pine-hyprcursor.packages.${pkgs.stdenv.hostPlatform.system}.default
     rose-pine-cursor
     recyclarr
+    fastecu
   ];
 }

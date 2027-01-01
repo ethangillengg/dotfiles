@@ -9,4 +9,5 @@
   pass-tofi = pkgs.callPackage ./pass-tofi {};
   pdfsearch = pkgs.callPackage ./pdfsearch {};
   ai = pkgs.callPackage ./ai {};
+  fastecu = pkgs.callPackage ./fastecu {};
 }

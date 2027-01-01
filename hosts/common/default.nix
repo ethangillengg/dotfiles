@@ -71,8 +71,13 @@ in {
   services.gnome.gnome-keyring.enable = true;
 
   security.pam.services.swaylock = {};
-
   security.sudo.wheelNeedsPassword = false;
+
+  programs.appimage = {
+    enable = true;
+    binfmt = true;
+  };
+
   documentation.man.man-db.enable = false;
   environment = {
     variables = {
