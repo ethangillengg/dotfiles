@@ -3,13 +3,14 @@
   appimageTools,
   fetchurl,
   makeWrapper,
+  pname ? "fastecu",
+  desktopName ? "FastECU",
+  version ? "0.1.0-beta.7",
+  hash ? "sha256-g32qaxqjoDdAIaPx+W+cXacDZxGGaSn6sjK3bx7iCA8=",
 }: let
-  pname = "fastecu";
-  version = "0.1.0-beta.9";
-
   src = fetchurl {
     url = "https://github.com/miikasyvanen/FastECU/releases/download/${version}/FastECU-${version}-linux-x86_64.AppImage";
-    hash = "sha256-B9aOVhstl/tv8LlLwkb/tTlmiwtzROG1f41Zoiefejk="; # your real hash
+    inherit hash;
   };
 
   contents = appimageTools.extract {inherit pname version src;};
@@ -30,9 +31,15 @@ in
       install -Dm444 ${contents}/fastecu.desktop $out/share/applications/${pname}-nix.desktop
       substituteInPlace $out/share/applications/*.desktop \
         --replace-quiet 'Exec=AppRun' 'Exec=${pname}' \
-        --replace-quiet 'Exec=FastECU' 'Exec=${pname}'
+        --replace-quiet 'Exec=FastECU' 'Exec=${pname}' \
+        --replace-fail 'Name=FastECU' 'Name=${desktopName}' \
+        --replace-fail 'Icon=fastecu' 'Icon=${pname}'
       if [ -d ${contents}/usr/share/icons ]; then
-        cp -r ${contents}/usr/share/icons $out/share/icons
+        cp -r --no-preserve=mode ${contents}/usr/share/icons $out/share/icons
+        # Icon named after pname so versions can be installed side by side
+        if [ "${pname}" != fastecu ]; then
+          find $out/share/icons -name fastecu.png -execdir mv {} ${pname}.png \;
+        fi
       fi
     '';
 

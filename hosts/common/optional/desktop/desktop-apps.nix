@@ -24,5 +24,6 @@
     rose-pine-cursor
     recyclarr
     fastecu
+    fastecu-beta9
   ];
 }

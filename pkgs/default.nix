@@ -10,4 +10,10 @@
   pdfsearch = pkgs.callPackage ./pdfsearch {};
   ai = pkgs.callPackage ./ai {};
   fastecu = pkgs.callPackage ./fastecu {};
+  fastecu-beta9 = pkgs.callPackage ./fastecu {
+    pname = "fastecu-beta9";
+    desktopName = "FastECU (beta.9)";
+    version = "0.1.0-beta.9";
+    hash = "sha256-B9aOVhstl/tv8LlLwkb/tTlmiwtzROG1f41Zoiefejk=";
+  };
 }

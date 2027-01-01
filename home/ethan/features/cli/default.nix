@@ -23,6 +23,7 @@
   ];
 
   home.packages = with pkgs; [
+    claude-code
     github-copilot-cli
     localsend # send files over wifi
     tomb
