@@ -52,6 +52,30 @@
       move-to-workspace-5 = ["<Shift><Super>5"];
       switch-to-workspace-6 = ["<Super>6"];
       move-to-workspace-6 = ["<Shift><Super>6"];
+      # Alt+Tab cycles individual windows instead of grouped apps
+      switch-applications = [];
+      switch-applications-backward = [];
+      switch-windows = ["<Alt>Tab"];
+      switch-windows-backward = ["<Shift><Alt>Tab"];
+    };
+    # Show windows from all workspaces in the switchers
+    "org/gnome/shell/window-switcher" = {
+      current-workspace-only = false;
+    };
+    "org/gnome/shell/app-switcher" = {
+      current-workspace-only = false;
+    };
+    # Free up Super+N (GNOME binds these to launching dash/favorite apps by default)
+    "org/gnome/shell/keybindings" = {
+      switch-to-application-1 = [];
+      switch-to-application-2 = [];
+      switch-to-application-3 = [];
+      switch-to-application-4 = [];
+      switch-to-application-5 = [];
+      switch-to-application-6 = [];
+      switch-to-application-7 = [];
+      switch-to-application-8 = [];
+      switch-to-application-9 = [];
     };
 
     "org/gnome/settings-daemon/plugins/media-keys" = {
