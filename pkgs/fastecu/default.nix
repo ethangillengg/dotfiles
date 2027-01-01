@@ -25,7 +25,9 @@ in
       wrapProgram $out/bin/${pname} --set QT_QPA_PLATFORM xcb
 
       # Desktop entry + icons, if the AppImage ships them
-      install -Dm444 ${contents}/*.desktop -t $out/share/applications
+      # Not named fastecu.desktop: ~/.local/share/applications/fastecu.desktop
+      # (NoDisplay=true, from the FastECU NextGen AppImage) would hide it
+      install -Dm444 ${contents}/fastecu.desktop $out/share/applications/${pname}-nix.desktop
       substituteInPlace $out/share/applications/*.desktop \
         --replace-quiet 'Exec=AppRun' 'Exec=${pname}' \
         --replace-quiet 'Exec=FastECU' 'Exec=${pname}'
